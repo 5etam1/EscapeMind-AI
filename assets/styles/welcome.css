@@ -1,0 +1,73 @@
+/* Welcome only */
+.stApp {
+  background: linear-gradient(90deg,#030c16ed,transparent 75%),
+              var(--lab, radial-gradient(ellipse at 74% 48%,#126067,#061929 45%,#030912 80%)) center/cover;
+  color: #f5fbff;
+}
+.stApp header {background: transparent}
+.stApp [data-testid="stMainBlockContainer"] {
+  max-width: none;
+  padding: max(4rem,calc(50svh - 285px)) 7vw 3rem;
+}
+.st-key-welcome {max-width: min(450px,43vw); animation: arrive .65s ease-out}
+.signal,.tagline {font: 600 12px/1.5 monospace; letter-spacing: .17em; color: #6ce6da}
+.signal:before {content:""; display:inline-block; width:8px; height:8px; border-radius:50%;
+  margin-right:12px; background:#ffc568; box-shadow:0 0 14px #ffb235}
+.st-key-welcome h1 {font: 750 clamp(36px,5.5vw,68px)/1.1 'Segoe UI',sans-serif;
+  letter-spacing:-.055em; color:white; padding:18px 0 8px}
+.st-key-welcome h1 span {color:#70f6e0}
+.st-key-welcome .briefing p {font-size:clamp(16px,1.35vw,19px);line-height:1.8;color:#edfaff}
+.st-key-welcome [data-testid="stCaptionContainer"] p {color:#bce8ea}
+@media(prefers-reduced-motion:no-preference) {
+  .briefing p {animation:arrive .55s backwards}
+  .briefing p:nth-child(2) {animation-delay:.25s}
+  .briefing p:nth-child(3) {animation-delay:.5s}
+}
+.tagline {color:#ffd490; font: 500 clamp(16px,1.6vw,21px) Georgia,serif; letter-spacing:.035em}
+.st-key-welcome .story {font: 18px/1.85 'Segoe UI',Tahoma,sans-serif; color:#deebf3;
+  margin:24px 0 0; padding-right:16px; border-right:2px solid #45cdbb}
+.st-key-welcome label p {color:#e6f5ff; font-size:15px; font-weight:600}
+.st-key-welcome [data-baseweb="select"]>div {
+  background:#0b2131; border:1px solid #39717a; color:white; min-height:48px}
+.st-key-welcome [data-baseweb="select"] svg {fill:#6ce6da}
+.st-key-welcome [role="radiogroup"] {gap:1.6rem}
+.st-key-welcome [role="radio"]:checked + div {background:#58dfca}
+.notice {color:#b9cdd9; font: 14px/1.7 Tahoma,sans-serif}
+.st-key-welcome button[kind="primary"] {background:linear-gradient(110deg,#ffd891,#efac4e);
+  color:#10202c; border:1px solid #ffe0a7; min-height:56px; border-radius:10px;
+  box-shadow:0 6px 32px #edab4826; transition:transform .25s, filter .25s}
+.st-key-welcome button[kind="primary"] p {font-size:18px; font-weight:700}
+.st-key-welcome button[kind="primary"]:hover {transform:translateY(-2px); filter:brightness(1.1)}
+/* Temporary lab door */
+.airlock {position:fixed; pointer-events:none; left:74%; top:49%; transform:translate(-50%,-50%);
+  width:min(41vw,70vh); aspect-ratio:1; border-radius:50%;
+  background:repeating-conic-gradient(#071521 0 2deg,transparent 2deg 30deg),
+    conic-gradient(#18454c,#ffd17f,#113540,#58dfcd,#152d39,#ffd17f,#18454c);
+  box-shadow:0 0 0 8px #04111a,0 0 0 10px #42717b,0 0 0 32px #091923,0 0 0 34px #244551,0 0 110px #26efd933}
+.airlock:before,.airlock:after,.airlock i {content:"";position:absolute;border-radius:50%}
+.airlock:before {inset:2%;background:linear-gradient(90deg,#102833 48%,#00131b 49%,#84fff6 50%,#00131b 51%,#102833 52%);
+  box-shadow:inset 0 0 45px 20px #020b15}
+.airlock:after {inset:11%; border:1px dashed #71e7da99; animation:orbit 120s linear infinite}
+.airlock i {inset:32%; border:3px solid #ffd38a; background:radial-gradient(#63fff1,#178785 12%,#051622 15% 46%,#256372 47%,#061b28 50%);
+  box-shadow:0 0 0 12px #06151f,0 0 44px #54f6da}
+@keyframes orbit {to {transform:rotate(360deg)}}
+@keyframes arrive {from {opacity:0;transform:translateY(10px)}}
+@media(max-width:800px) {
+  .stApp [data-testid="stMainBlockContainer"] {padding:4rem 6vw 2rem}
+  .st-key-welcome {max-width:100%; background:#03111de8; padding:20px; border-radius:18px}
+  .airlock {top:12%; left:85%; width:38vw}
+  .st-key-welcome h1 {font-size:8.5vw}
+  .st-key-welcome .story {font-size:16px}
+  .st-key-welcome [role="radiogroup"] {gap:.75rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  .st-key-welcome,.airlock:after {animation:none}
+  .st-key-welcome button[kind="primary"] {transition:none}
+}
+
+@media(max-width:800px) {
+  .stApp {background-position:68% top;background-size:auto 52svh;background-repeat:no-repeat;background-color:#030c16}
+  .stApp [data-testid="stMainBlockContainer"] {padding:35svh 4vw 2rem}
+  .stApp [data-testid="stMainBlockContainer"]:has(.st-key-resume,.briefing) {padding-top:max(4rem,10svh)}
+  .st-key-welcome {border:1px solid #75ddce42;box-shadow:0 16px 44px #0006}
+}

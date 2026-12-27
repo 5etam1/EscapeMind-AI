@@ -1,0 +1,55 @@
+[data-testid="stMain"] {isolation:isolate}
+div[class*="st-key-scenery-"] {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  height:100dvh;
+  width:100vw;
+  overflow:hidden;
+}
+div[class*="st-key-scenery-"] img {
+  position:fixed;
+  inset:0;
+  width:100vw!important;
+  max-width:none!important;
+  height:100dvh!important;
+  object-fit:cover;
+  object-position:20% center;
+}
+div.st-key-scenery-welcome img {object-position:72% center}
+div[class*="st-key-scenery-"]::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,transparent 30%,#02101b80);
+}
+div.st-key-scenery-welcome::after {background:linear-gradient(90deg,#020b16ed,#030e198c 37%,transparent 65%)}
+.stApp [data-testid="stHeader"] {background:transparent!important}
+.stApp :is(.st-key-welcome,.st-key-console,.st-key-lab) {position:relative;z-index:1}
+.stApp .st-key-welcome h1 {margin:0!important}
+.stApp [data-testid="stToolbar"] {background:#071a26a6;color:white}
+.stApp .st-key-controls {gap:0;background:linear-gradient(#020c17a8,transparent)}
+.stApp .st-key-controls .st-key-navigation {
+  padding:0 max(5vw,18px);justify-content:center
+}
+.stApp .st-key-navigation button,.stApp .st-key-welcome button[kind="secondary"] {
+  min-height:42px;padding:6px 12px;color:#e4fbff;
+  background:#031421db;border:1px solid #70c6ce78;border-radius:9px
+}
+.stApp .st-key-navigation button:hover,.stApp .st-key-welcome button[kind="secondary"]:hover {
+  color:#ffde9c;border-color:#ffde9c
+}
+.stApp .st-key-navigation button p {font-size:14px}
+.stApp .st-key-navigation button:focus-visible,.stApp .st-key-welcome button:focus-visible {
+  outline:3px solid #ffda95;outline-offset:3px
+}
+@media(max-width:520px) {
+  .stApp .st-key-controls .st-key-navigation {padding-inline:6px;gap:5px}
+  .stApp .st-key-navigation button {padding:5px 7px}
+  .stApp .st-key-navigation button p {font-size:12px}
+}
+@media(max-width:950px) {
+  div.st-key-scenery-welcome img {height:62svh!important}
+  div.st-key-scenery-welcome::after {background:linear-gradient(transparent 24%,#04111d 62%)}
+}

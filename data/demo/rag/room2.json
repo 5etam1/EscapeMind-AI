@@ -1,0 +1,68 @@
+{
+  "room_intro": "وصلت للـ Retrieval Chamber! الـ RAG Pipeline اتلخبطت. جمّع القطع ورتّب الخطوات عشان تفتح الباب.",
+  "puzzles": [
+    {
+      "question": "الـ Retriever والـ Generator فقدوا الاتصال. رتّب رحلة الـ User Query في الـ RAG Pipeline لحد ما الإجابة تظهر.",
+      "concept": "RAG Query Pipeline",
+      "hint_1": "فكّر إزاي تجهّز الـ Query عشان تقارنها بالـ Documents في الـ Vector Index.",
+      "hint_2": "بعد ما نلاقي الـ Chunks المناسبة، بنبعتها للـ LLM كـ Context.",
+      "explanation": "بنحوّل الـ Query لـ Vector، ونقارنه بالـ Document Index، ونجيب أقرب Chunks ونبعتها كـ Context للـ LLM عشان يجاوب.",
+      "source_chunk_id": 343,
+      "evidence": "the query is converted into a vector, matched against the document index to find relevant text chunks, and those chunks are supplied as context to an LLM, which generates the response.",
+      "steps": [
+        "قارن الـ Vector بالـ Document Index",
+        "ابعث الـ Chunks كـ Context للـ LLM عشان يجاوب",
+        "حوّل الـ User Query لـ Vector",
+        "هات أقرب Text Chunks"
+      ],
+      "correct_order": [
+        2,
+        0,
+        3,
+        1
+      ]
+    },
+    {
+      "question": "لقيت Log بايظ في الـ Generator. رتّب خطوات RAG-Token عشان ترجّعه يشتغل.",
+      "concept": "RAG-Token Mechanism",
+      "hint_1": "فكّر إيه الـ Input اللي بيحتاجه الـ Model قبل ما يكتب أول Token.",
+      "hint_2": "بعد كل Token بنرجع نعمل Retrieval قبل ما نكمّل.",
+      "explanation": "في RAG-Token بنستخدم الـ Documents عشان نولّد الـ Next Token، وبنكرر الـ Retrieval مع الـ Context الجديد لحد ما نجاوب على الـ Query.",
+      "source_chunk_id": 343,
+      "evidence": "- **RAG-Token** using documents to generate the next token, then retrieve them to answer the user's query",
+      "steps": [
+        "كرّر الـ Retrieval وحدّث الـ Context",
+        "كمّل الإجابة على الـ User Query",
+        "استخدم الـ Documents كـ Input",
+        "ولّد الـ Next Token"
+      ],
+      "correct_order": [
+        2,
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "question": "عايز تحسّن الـ LLM Output. رتّب الحلول من أسرع تعديل لحد أكتر حل محتاج تخصيص.",
+      "concept": "LLM Optimization Progression",
+      "hint_1": "ابدأ بتعديل طريقة صياغة الـ Prompt.",
+      "hint_2": "الـ RAG بيساعدك تجيب معلومات جديدة، والـ Fine-tuning بيحتاج أمثلة عشان يظبط الأسلوب.",
+      "explanation": "ابدأ بـ Prompt Engineering، وزوّد الـ Context، وبعدها جرّب RAG لو محتاج معلومات جديدة. لو عندك أمثلة كفاية وعايز تغيّر أسلوب الرد، استخدم Fine-tuning.",
+      "source_chunk_id": 447,
+      "evidence": "Start with prompt engineering and context for quick improvements, and use RAG when the model needs current facts or private business data. Choose fine-tuning when you have enough high-quality examples and need the model to consistently follow a task, format, tone, or domain pattern.",
+      "steps": [
+        "استخدم RAG لو محتاج Private Data أو معلومات جديدة",
+        "ابدأ بـ Prompt Engineering",
+        "استخدم Fine-tuning لضبط الـ Tone لما تتوفر أمثلة كفاية",
+        "ضيف Context مناسب للـ Prompt"
+      ],
+      "correct_order": [
+        1,
+        3,
+        0,
+        2
+      ]
+    }
+  ]
+}

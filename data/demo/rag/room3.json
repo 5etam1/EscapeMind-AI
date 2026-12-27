@@ -1,0 +1,56 @@
+{
+  "room_intro": "وصلت لقلب الـ RAG System! حلّ الـ 3 مشاكل في الـ Retrieval Pipeline والـ Evaluation عشان تفتح آخر باب.",
+  "puzzles": [
+    {
+      "question": "أنهي RAG Approach بيرجع للـ Documents مع كل Next Token؟",
+      "concept": "RAG Implementation Approaches (RAG-Token vs RAG-Sequence)",
+      "hint_1": "قارن بين التعامل مع الـ Sequence كلها مرة واحدة والتعامل معاها Token ورا Token.",
+      "hint_2": "ركّز على اسم أصغر وحدة بيولّدها الـ Model في كل خطوة.",
+      "explanation": "في RAG-Token، الـ Model بيستخدم الـ Retrieved Documents مع كل Next Token. في RAG-Sequence بيستخدم نفس الـ Documents للـ Sequence كلها.",
+      "source_chunk_id": 343,
+      "evidence": "- **_RAG-Sequence_** using retrieved documents to predict the best possible answer to a user query\n\n- **RAG-Token** using documents to generate the next token, then retrieve them to answer the user's query",
+      "options": [
+        "RAG-Token",
+        "RAG-Sequence",
+        "RAG-Pipeline",
+        "RAG-Transformer"
+      ],
+      "correct_index": 0,
+      "scenario": "الـ Generator محتاج يراجع الـ Documents مع كل خطوة في الـ Generation بدل ما يعتمد على نفس المجموعة طول الإجابة. تختار إيه؟"
+    },
+    {
+      "question": "أنهي Approach يخلي الـ LLM يجاوب باستخدام Current Facts وPrivate Business Data؟",
+      "concept": "Choosing RAG vs Fine-tuning vs Prompt Engineering",
+      "hint_1": "فكّر في طريقة تضيف Retrieved Context للـ Prompt من غير Training جديد.",
+      "hint_2": "الـ Fine-tuning مفيد لضبط الأسلوب، بس المطلوب هنا معلومات بتتغيّر.",
+      "explanation": "الـ RAG بيجيب Current Facts وPrivate Business Data وقت السؤال. الـ Fine-tuning مفيد لو عندك أمثلة كفاية وعايز تظبط أسلوب الرد.",
+      "source_chunk_id": 447,
+      "evidence": "Start with prompt engineering and context for quick improvements, and use RAG when the model needs current facts or private business data. Choose fine-tuning when you have enough high-quality examples and need the model to consistently follow a task, format, tone, or domain pattern.",
+      "options": [
+        "Prompt Engineering من غير Context",
+        "Fine-tuning بس",
+        "RAG (Retrieval Augmented Generation)",
+        "Re-training the foundation model"
+      ],
+      "correct_index": 2,
+      "scenario": "الـ Chatbot لازم يجاوب الموظفين من ملفات الشركة اللي اتحدّثت بعد الـ Training. إزاي توصّله بالمعلومات الجديدة؟"
+    },
+    {
+      "question": "أنهي Evaluation Metric بتقيس إذا كانت الإجابة مرتبطة بالسؤال؟",
+      "concept": "RAG Response Evaluation Metrics",
+      "hint_1": "الـ Fluency بتركّز على سلامة اللغة وسلاسة الرد.",
+      "hint_2": "فكّر في اسم الـ Metric اللي بتقيس مدى صلة الرد بالسؤال.",
+      "explanation": "الـ Relevance بتقيس ارتباط الإجابة بالسؤال، والـ Fluency بتقيس سلاسة اللغة في الإجابة.",
+      "source_chunk_id": 357,
+      "evidence": "- Relevance: evaluating the response matches and is related to the question asked\n\n- Fluency - whether the response makes sense grammatically",
+      "options": [
+        "Fluency",
+        "Relevance",
+        "Grounding",
+        "Cosine Distance"
+      ],
+      "correct_index": 1,
+      "scenario": "الـ Monitoring Dashboard رصدت ردود سليمة لغويًا بس بعيدة عن سؤال الـ User. اختار الـ Metric اللي تكشف المشكلة دي."
+    }
+  ]
+}

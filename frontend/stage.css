@@ -1,0 +1,23 @@
+/* Match the optical centre to the photographed door in each room. */
+.stApp {background:#030b12}
+.stApp header, .stApp [data-testid="stToolbar"] {display:none}
+.stApp [data-testid="stMainBlockContainer"] {padding:0;max-width:none}
+.stApp [data-testid="stMain"] {overflow:hidden}
+div[class*="st-key-art-"] {position:fixed;inset:0;pointer-events:none}
+div[class*="st-key-art-"] img {
+  position:fixed;inset:0;width:100vw!important;height:100dvh!important;
+  object-fit:cover;max-width:none!important;animation:focus-in 1s ease-out;
+}
+.st-key-art-welcome img {object-position:68% center}
+.st-key-art-1 img,.st-key-art-key img,.st-key-art-victory img {object-position:23% center}
+.st-key-art-3 img {object-position:27% center}
+.stApp .st-key-art-2 img {
+  width:max(100vw,177.68dvh)!important;height:max(100dvh,56.28vw)!important;
+  top:50%;left:var(--look,50%);transform:translate(calc(-1 * var(--look,50%)),-50%);
+  transition:left .5s,transform .5s
+}
+@keyframes focus-in {from {filter:brightness(.15) blur(3px)}}
+@media(prefers-reduced-motion:reduce){.stApp div[class*="st-key-art-"] img{animation:none;transition:none}}
+@media(min-aspect-ratio:2/1){
+  .stApp .st-key-art-2 img {top:59%;transform:translate(calc(-1 * var(--look,50%)),-59%)}
+}

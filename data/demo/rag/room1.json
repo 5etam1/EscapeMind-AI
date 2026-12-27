@@ -1,0 +1,53 @@
+{
+  "room_intro": "أهلاً بيك يا بطل في Room 1 من EscapeMind AI! الـ System الأساسي للمنشأة اتعطل وفقد الذاكرة، والـ LLM واقف عاجز مش عارف يجاوب على أي أسئلة بتخص بياناتنا الداخلية بسبب الـ Knowledge cutoff. الباب مقفول بإحكام، وعشان تفتحه لازم نصلح منظومة الـ RAG خطوة بخطوة. شد حيلك وجاوب على الألغاز عشان نرجع الـ System للخدمة!",
+  "puzzles": [
+    {
+      "question": "الـ System مش قادر يجاوب على أسئلة عن ملفات الشركة الداخلية لأن الـ LLM آخره الـ Training data بتاعته. إيه التقنية اللي بتنقذ الموقف وتربط الـ Model بـ Knowledge base خارجية عشان يزود ردوده بمعلومات حديثة وخاصة؟",
+      "concept": "RAG Purpose and Definition",
+      "hint_1": "فكر في تقنية بتجمع بين Retrieval وGeneration.",
+      "hint_2": "اسمها اختصار لثلاث كلمات بيبدأ بحرف الـ R وبيساعد الـ Chatbot يوصل لبيانات مش موجودة في تدريبه الأساسي.",
+      "explanation": "تقنية RAG (Retrieval Augmented Generation) بتسمح للـ LLM بالاتصال بـ Knowledge base خارجية، وبالتالي يقدر يجاوب على أسئلة معتمدة على بيانات خاصة أو حديثة بعد تاريخ الـ Knowledge cutoff.",
+      "source_chunk_id": 341,
+      "evidence": "Suppose you want to deploy a chatbot that creates quizzes from your notes, you will require a connection to the knowledge base. This is where RAG comes to the rescue.",
+      "options": [
+        "RAG (Retrieval Augmented Generation)",
+        "Data Cleaning",
+        "Model Quantization",
+        "Tokenization"
+      ],
+      "correct_index": 0
+    },
+    {
+      "question": "عشان نصلح الـ Database ونجهز الـ Knowledge base قبل مرحلة الـ Retrieval، الـ System محتاج يعمل Preprocessing. إيه الإجراء الصحيح المتبع مع الـ Documents الكبيرة؟",
+      "concept": "Knowledge Base Preprocessing",
+      "hint_1": "الملفات الكبيرة ماينفعش تتخزن ككتلة واحدة في الـ Vector Database، لازم تتقسم لحاجات أصغر الأول.",
+      "hint_2": "العملية بتعتمد على Chunking وبعدها بنعمل Embeddings لكل Chunk ونخزنها.",
+      "explanation": "في مرحلة تجهيز الـ Knowledge base، بيتم تقطيع الـ Documents الكبيرة لـ Chunks أصغر، ثم تحويلها لـ Embeddings وحفظها في Database لتسهيل استرجاعها.",
+      "source_chunk_id": 342,
+      "evidence": "Before retrieval, these documents need to be ingested and preprocessed, typically breaking down large documents into smaller chunks, transforming them to text embedding and storing them in a database.",
+      "options": [
+        "مسح كل الـ Documents القديمة والاعتماد على حفظ النصوص كملفات صوتية",
+        "تقسيم الـ Documents لـ Chunks صغيرة وتحويلها لـ Embeddings وتخزينها في Database",
+        "نعمل Pre-training للـ LLM من الصفر لكل Document",
+        "دمج كل الـ Documents في ملف واحد ضخم بدون أي فواصل"
+      ],
+      "correct_index": 1
+    },
+    {
+      "question": "عشان نبني الـ Retrieval pipeline ونشغل الـ Code اللي هيربط مكونات الـ RAG ببعضها، إيه أشهر الـ Frameworks المذكورة اللي بتساعدنا في تنظيم وتطوير الـ pipelines دي؟",
+      "concept": "RAG Frameworks",
+      "hint_1": "هما Frameworks مشهورة جداً في مجتمع الـ AI وبناء تطبيقات الـ LLM.",
+      "hint_2": "واحد منهم بيبدأ بكلمة Semantic والتاني فيه كلمة Lang.",
+      "explanation": "الـ Frameworks زي Semantic Kernel و LangChain اتصممت مخصوص لمساعدة المطورين في تنظيم وبناء الـ retrieval pipelines الخاصة بتطبيقات الـ RAG.",
+      "source_chunk_id": 358,
+      "evidence": "Frameworks such as Semantic Kernel and LangChain can help organise retrieval pipelines.",
+      "options": [
+        "Semantic Kernel و LangChain",
+        "React و Angular",
+        "Photoshop و Illustrator",
+        "Docker و Kubernetes"
+      ],
+      "correct_index": 0
+    }
+  ]
+}

@@ -1,0 +1,827 @@
+{
+  "start": "2026-12-27T18:59:41.349128+02:00",
+  "rooms": [
+    {
+      "number": 1,
+      "focus": [],
+      "requests": [
+        {
+          "seconds": 32.952,
+          "error": "failed"
+        },
+        {
+          "seconds": 9.406,
+          "error": "failed"
+        },
+        {
+          "seconds": 37.888,
+          "error": null
+        }
+      ],
+      "schema": "Room1",
+      "content": {
+        "room_intro": "أهلاً بك يا بطل في نظام EscapeMind AI. النظام ده متدمر وعشان نصلحه، لازم نمر بمراحل تزويد المعرفة. حالياً أنت في الغرفة رقم 1، والسيستم محتاج يفهم أساسيات الـ RAG عشان يقوم تاني. ركز كويس، كل سؤال بيقربنا خطوة لفتح الباب!",
+        "puzzles": [
+          {
+            "question": "إيه هي الوظيفة الأساسية للـ RAG لما بنستخدم Chatbot عشان يعمل quizzes من نوتس خاصة؟",
+            "concept": "RAG definition and knowledge base connection",
+            "hint_1": "فكر في المشكلة اللي بتواجه الـ LLMs مع البيانات الخاصة أو السرية.",
+            "hint_2": "الـ RAG بيحتاج يوصل لـ 'مخزن معلومات' عشان يقدر يجاوب على أسئلة مش موجودة في تدريبه الأساسي.",
+            "explanation": "الـ RAG بيسمح للـ Chatbot إنه يوصل لـ Knowledge base، وده ضروري عشان نقدر نستخدم بيانات خاصة زي النوتس الشخصية اللي الـ LLM مش عارفها في بيانات تدريبه.",
+            "source_chunk_id": 341,
+            "evidence": "Suppose you want to deploy a chatbot that creates quizzes from your notes, you will require a connection to the knowledge base. This is where RAG comes to the rescue.",
+            "options": [
+              "إنه يغير لغة الـ Chatbot للغات تانية",
+              "إنه يوصل الـ Chatbot بالـ Knowledge base عشان يقدر يقرأ النوتس الخاصة",
+              "إنه يزود سرعة الإنترنت بتاع السيرفر",
+              "إنه يلغي الحاجة لأي نوع من الـ LLMs"
+            ],
+            "correct_index": 1
+          },
+          {
+            "question": "لو عندنا بيزنس عنده بيانات ومعلومات بتتغير بشكل مستمر، إيه الحل الأنسب عشان نخلي الـ Model بتاعنا دايماً محدث بالحقائق الجديدة؟",
+            "concept": "When to use RAG vs Fine-tuning",
+            "hint_1": "لو المشكلة هي 'حقائق طازجة' أو 'معرفة خاصة' بتتغير كتير، إيه الأفضل؟",
+            "hint_2": "الـ Fine-tuning بيحتاج كميات ضخمة من البيانات وعملية معقدة، فمش هو الأنسب للتغييرات السريعة.",
+            "explanation": "لما تكون المشكلة هي بيانات طازجة أو معرفة خاصة بتتغير كتير، الـ RAG هو الحل المثالي، على عكس الـ Fine-tuning اللي بيحتاج تدريب وتعديل مستمر.",
+            "source_chunk_id": 446,
+            "evidence": "If the main problem is fresh facts or private knowledge that changes often, use RAG instead of relying on fine-tuning alone.",
+            "options": [
+              "نعمل Fine-tuning للـ Model كل ساعة",
+              "نعتمد بس على التدريب الأساسي (Foundational training)",
+              "نستخدم RAG عشان نتعامل مع الحقائق الجديدة والمعلومات الخاصة",
+              "نكتب الكود من الصفر (Build from scratch)"
+            ],
+            "correct_index": 2
+          },
+          {
+            "question": "إزاي الـ RAG بيتعامل مع الـ User Query عشان يجهز الـ Context المطلوب؟",
+            "concept": "RAG retrieval process",
+            "hint_1": "قبل ما الـ LLM يجاوب، الـ RAG بيحتاج 'يلاقي' معلومات ذات صلة من الـ Knowledge base.",
+            "hint_2": "العملية بتبدأ بتحويل السؤال لـ vector عشان نقدر نقارنه بالمعلومات المخزنة.",
+            "explanation": "العملية بتبدأ لما المستخدم يسأل سؤال (User Query)، فبقوم الـ embedding model بجلب المعلومات ذات الصلة من الـ Knowledge base عشان الـ LLM يستخدمها في الـ Augmented Generation.",
+            "source_chunk_id": 342,
+            "evidence": "- **Retrieval:** When a user asks a question, the embedding model retrieves relevant information from our knowledge base to provide more context that will be incorporated into the prompt.",
+            "options": [
+              "الـ LLM بيجاوب فوراً من غير أي عمليات بحث",
+              "الـ RAG بيعمل حذف لكل البيانات القديمة",
+              "الـ embedding model بيجيب معلومات ذات صلة من الـ Knowledge base عشان يوفر context أكتر",
+              "الـ User Query بيتحول لصور فقط مش نصوص"
+            ],
+            "correct_index": 2
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "focus": [
+        "RAG definition and knowledge base connection",
+        "When to use RAG vs Fine-tuning"
+      ],
+      "requests": [
+        {
+          "seconds": 8.717,
+          "error": null
+        }
+      ],
+      "schema": "Room2",
+      "content": {
+        "room_intro": "أهلاً بك في الغرفة رقم 2. نظام الـ AI لسه مش مستقر، والـ RAG engine محتاج إعادة ضبط دقيقة عشان يقدر يربط البيانات صح. قدامك 3 مراحل برمجية لازم ترتب خطواتها عشان نرجع الـ Connection بين الـ knowledge base والـ model. ركز كويس، أي خطأ هيأخر عملية الـ data retrieval.",
+        "puzzles": [
+          {
+            "question": "إيه هو التسلسل الصحيح لعملية الـ RAG الأساسية لما يوصل query من المستخدم؟",
+            "concept": "RAG definition and process",
+            "hint_1": "العملية بتبدأ بتحويل كلام المستخدم لحاجة الـ machine تقدر تفهمها وتدور بيها.",
+            "hint_2": "بعد ما نلاقي الـ relevant chunks، لازم نبعتها للـ LLM عشان يطلّع الإجابة النهائية.",
+            "explanation": "في الـ RAG، العملية بتبدأ بتحويل الـ query لـ vector، وبعدين بنقارن الـ vector ده بـ index الوثائق عشان نلاقي الـ chunks المناسبة. بعدها، بنقدّم الـ chunks دي كـ context للـ LLM عشان يكتب الرد النهائي.",
+            "source_chunk_id": 343,
+            "evidence": "RAG combines a retriever with a generator: the query is converted into a vector, matched against the document index to find relevant text chunks, and those chunks are supplied as context to an LLM, which generates the response.",
+            "steps": [
+              "إرسال الـ relevant chunks كـ context للـ LLM لتوليد الرد.",
+              "مطابقة الـ vector مع الـ document index لإيجاد الـ chunks المناسبة.",
+              "تحويل الـ query اللي كتبه المستخدم إلى vector.",
+              "قيام الـ LLM بتوليد الإجابة النهائية بناءً على السياق."
+            ],
+            "correct_order": [
+              2,
+              1,
+              0,
+              3
+            ]
+          },
+          {
+            "question": "لو الشركة عندها بيانات خاصة بتتغير باستمرار، إيه الترتيب المنطقي لاختيار الـ strategy الصح؟",
+            "concept": "When to use RAG vs Fine-tuning",
+            "hint_1": "ابدأ دايماً بالحل الأسهل والأسرع للتعديل زي الـ prompt engineering.",
+            "hint_2": "لو الـ model محتاج حقائق جديدة أو بيانات خاصة، ده الوقت المناسب عشان نلجأ للـ RAG مش الـ fine-tuning.",
+            "explanation": "الترتيب الصحيح هو البدء بالـ prompt engineering والـ context لتحسينات سريعة، استخدام الـ RAG للحقائق المتغيرة أو البيانات الخاصة، وأخيراً استخدام الـ fine-tuning لما نحتاج نعلّم الـ model نمط سلوك معين أو format ثابت.",
+            "source_chunk_id": 447,
+            "evidence": "Start with prompt engineering and context for quick improvements, and use RAG when the model needs current facts or private business data. Choose fine-tuning when you have enough high-quality examples and need the model to consistently follow a task, format, tone, or domain pattern.",
+            "steps": [
+              "استخدام الـ RAG لو الـ model محتاج حقائق حالية أو بيانات business خاصة.",
+              "البدء بالـ prompt engineering مع الـ context لتحسينات سريعة.",
+              "اللجوء للـ fine-tuning لما نحتاج الـ model يلتزم بـ format أو نمط سلوك معين.",
+              "جمع بيانات كافية وعالية الجودة عشان نضمن نجاح عملية الـ fine-tuning."
+            ],
+            "correct_order": [
+              1,
+              0,
+              3,
+              2
+            ]
+          },
+          {
+            "question": "إيه الخطوات اللي بنتبعها عشان نستخدم الـ RAG عشان نعدّل سلوك الـ model (Adapting stable behavior)؟",
+            "concept": "Adapting stable behavior with RAG vs Fine-tuning",
+            "hint_1": "ركز على الفرق بين احتياج بيانات متغيرة وبين احتياج نمط سلوك ثابت.",
+            "hint_2": "لو المشكلة هي بيانات حديثة أو خاصة، الـ RAG هو الحل، مش الـ fine-tuning.",
+            "explanation": "لما يكون الهدف هو الالتزام بنمط ثابت، بنستخدم الـ fine-tuning. لكن لو المشكلة الأساسية هي بيانات متغيرة (fresh facts) أو معلومات خاصة، الـ RAG هو الحل الأمثل. الترتيب بيوضح ازاي بنحلل المشكلة ونقرر الـ approach.",
+            "source_chunk_id": 446,
+            "evidence": "A business has many high-quality examples and wants the model to consistently follow a task pattern, output format, tone, or domain-specific style. If the main problem is fresh facts or private knowledge that changes often, use RAG instead of relying on fine-tuning alone.",
+            "steps": [
+              "تقييم هل المشكلة هي نقص في الـ high-quality examples للـ task pattern.",
+              "استخدام الـ RAG بدلاً من الاعتماد على الـ fine-tuning لو الهدف بيانات متغيرة.",
+              "تحديد إذا كانت المشكلة هي الـ fresh facts أو private knowledge.",
+              "اختيار الـ fine-tuning لو الـ business محتاج الـ model يلتزم بـ tone أو style معين."
+            ],
+            "correct_order": [
+              0,
+              3,
+              2,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "focus": [
+        "RAG definition and knowledge base connection",
+        "RAG definition and process",
+        "When to use RAG vs Fine-tuning"
+      ],
+      "requests": [
+        {
+          "seconds": 12.393,
+          "error": "network"
+        },
+        {
+          "seconds": 10.629,
+          "error": null
+        }
+      ],
+      "schema": "Room3",
+      "content": {
+        "room_intro": "أهلاً بك في الغرفة رقم 3. نظام الذكاء الاصطناعي هنا معطل ويعاني من 'فجوات معرفية' (Knowledge Gaps). لا يستطيع النظام الوصول إلى معلومات الشركة الخاصة أو الأحداث الجارية، مما يجعله غير فعال. مهمتك هي إعادة ربط النظام بقواعد البيانات المناسبة وفهم كيفية عمل تقنية RAG لسد هذه الفجوات. هل أنت مستعد لإصلاح المعالج الأساسي؟",
+        "puzzles": [
+          {
+            "question": "مدير النظام يحاول اختيار الطريقة الأنسب لتحديث Chatbot الشركة بمعلومات محدثة يومياً عن أسعار العملات وسجلات العملاء السرية، مع تجنب إعادة تدريب النموذج بالكامل. أي من الخيارات التالية يمثل الطريقة الصحيحة للقيام بذلك وفقاً لمبادئ RAG؟",
+            "concept": "RAG definition and process",
+            "hint_1": "فكر في الطريقة التي تربط بها النظام بقاعدة بيانات خارجية دون تغيير أوزان النموذج نفسه.",
+            "hint_2": "العملية تتضمن تحويل السؤال إلى Vector ثم مطابقة النصوص في قاعدة بيانات، وتزويدها للنموذج كـ Context.",
+            "explanation": "تقنية RAG (Retrieval Augmented Generation) تقوم بربط النظام بقاعدة بيانات معرفية (Knowledge base). يتم تحويل السؤال (Query) إلى Vector، ومطابقته داخل فهرس المستندات (Document index) للعثور على أجزاء النصوص ذات الصلة، ثم تزويدها كـ Context لنموذج اللغة (LLM) ليقوم بتوليد الإجابة. هذا يضمن حداثة المعلومات دون الحاجة لإعادة تدريب النموذج.",
+            "source_chunk_id": 343,
+            "evidence": "RAG combines a retriever with a generator: the query is converted into a vector, matched against the document index to find relevant text chunks, and those chunks are supplied as context to an LLM, which generates the response.",
+            "options": [
+              "إعادة تدريب النموذج (Retraining) كل يوم ببيانات جديدة لضمان الدقة.",
+              "استخدام Fine-tuning لتحديث أوزان النموذج يومياً ليواكب أسعار العملات.",
+              "تحويل استفسار المستخدم إلى Vector، ومطابقته مع Index المستندات لجلب النصوص ذات الصلة وإرسالها للنموذج كـ Context.",
+              "تجاهل قاعدة البيانات والاعتماد فقط على قدرات النموذج في التنبؤ بناءً على تدريبه المسبق."
+            ],
+            "correct_index": 2,
+            "scenario": "نظام Chatbot الشركة يعاني من قدم معلوماته (Knowledge cutoff) ولا يملك وصولاً لبيانات العملاء الخاصة. أنت بحاجة لتصميم آلية (Process) تتيح للنظام سحب هذه المعلومات لحظياً عند الحاجة."
+          },
+          {
+            "question": "فريق التطوير في شركتك في حيرة بين استخدام RAG أو Fine-tuning. الفريق يحتاج لنموذج صغير جداً وسريع جداً لتنفيذ مهمة محددة (Narrow task) ولا يملك مساحة لتمرير نصوص طويلة (Prompts) في كل مرة. بناءً على هذه المتطلبات التقنية، أي خيار هو الأنسب؟",
+            "concept": "When to use RAG vs Fine-tuning",
+            "hint_1": "ابحث عن الحالة التي يفضل فيها استخدام Fine-tuning بسبب قيود زمن الاستجابة (Latency) أو طول الـ Prompt.",
+            "hint_2": "Fine-tuning ينتج نموذجاً جديداً بأوزان معدلة وهو المفضل عندما لا تتناسب كمية الأمثلة مع حدود طول الـ Prompt.",
+            "explanation": "حسب السياق، Fine-tuning هو الخيار الأفضل عندما تحتاج لاستخدام نماذج أصغر وأسرع لمهمة محددة، أو عندما يكون زمن الاستجابة (Latency) حرجاً ولا تسمح قيود طول الـ Prompt بإدراج الكثير من الأمثلة. بينما RAG يستخدم للحصول على معلومات حديثة أو الوصول لبيانات خاصة.",
+            "source_chunk_id": 445,
+            "evidence": "Latency is important for a specific use-case, so it’s not possible to use very long prompts or the number of examples that should be learned from the model doesn’t fit with the prompt length limit.",
+            "options": [
+              "يجب استخدام RAG دائماً لأنه الأفضل في تقليل Latency في جميع الحالات.",
+              "يجب استخدام Fine-tuning لأنه يسمح لنا باستخدام نموذج أصغر لمهمة ضيقة (Narrow task) عندما لا يناسب طول الأمثلة حدود الـ Prompt.",
+              "يجب استخدام RAG لأن Fine-tuning لا يمكنه أبداً تحسين أداء النماذج الصغيرة.",
+              "لا يوجد فرق بينهما، كلاهما يؤديان نفس الوظيفة في تعديل الأوزان (Weights and biases)."
+            ],
+            "correct_index": 1,
+            "scenario": "الشركة تطلب منك تحسين أداء AI Assistant الخاص بهم. المشكلة هي أن استهلاك الموارد (Cost) مرتفع جداً والـ Latency طويل بسبب النصوص الطويلة التي يتم إرسالها للنموذج (Prompts). تحتاج لاختيار الاستراتيجية الصحيحة."
+          },
+          {
+            "question": "أثناء محاولة إصلاح الـ Chatbot، لاحظت أن النظام يفتقر إلى فهم المعلومات الخاصة بملاحظات الموظفين الشخصية وكتيبات منتجات الشركة. لكي يعمل الـ Chatbot ويقوم بإنشاء اختبارات (Quizzes) من هذه الملاحظات، ما هو المكون الأساسي الذي يجب أن يتصل به الـ RAG؟",
+            "concept": "RAG definition and knowledge base connection",
+            "hint_1": "المشكلة ليست في النموذج نفسه، بل في عدم وجود 'اتصال' ببيانات معينة.",
+            "hint_2": "في سياق الـ RAG، للقيام بمهام مثل إنشاء كويزات من الملاحظات، يجب ربط النظام بـ [....].",
+            "explanation": "لتنفيذ Chatbot يقوم بمهام مثل إنشاء اختبارات من ملاحظاتك الخاصة، يتطلب الأمر اتصالاً مباشراً بقاعدة المعرفة (Knowledge base) التي تحتوي على هذه البيانات. هذا هو جوهر عمل RAG، حيث يربط النموذج ببيانات خارجية غير مدرجة في تدريبه الأساسي.",
+            "source_chunk_id": 341,
+            "evidence": "Suppose you want to deploy a chatbot that creates quizzes from your notes, you will require a connection to the knowledge base. This is where RAG comes to the rescue.",
+            "options": [
+              "إعادة بناء الـ LLM من الصفر ليتعلم لغة الشركة الخاصة.",
+              "الاتصال بـ Knowledge base التي تحتوي على ملاحظاتك الخاصة.",
+              "استخدام ميزة الـ Chat history فقط، فهي كافية لتزويد النموذج بالمعلومات التقنية.",
+              "إيقاف الـ RAG والاعتماد على البحث التقليدي (Keyword search) فقط."
+            ],
+            "correct_index": 1,
+            "scenario": "الـ Chatbot لا يستطيع مساعدة الموظفين في مراجعة 'ملاحظاتهم الشخصية' أو 'كتيبات المنتجات'. النظام حالياً معزول عن هذه البيانات ويجب توصيله بالمصدر الصحيح ليعمل كما هو مطلوب."
+          }
+        ]
+      }
+    }
+  ],
+  "checks": [
+    [
+      "1 resource",
+      true
+    ],
+    [
+      "1 assistance 1",
+      true
+    ],
+    [
+      "1 assistance 2",
+      true
+    ],
+    [
+      "1 assistance 3",
+      true
+    ],
+    [
+      "1 assistance 4",
+      true
+    ],
+    [
+      "1 score and keys",
+      true
+    ],
+    [
+      "1 feedback link",
+      true
+    ],
+    [
+      "2 resource",
+      true
+    ],
+    [
+      "2 assistance 1",
+      true
+    ],
+    [
+      "2 score and keys",
+      true
+    ],
+    [
+      "2 feedback link",
+      true
+    ],
+    [
+      "3 resource",
+      true
+    ],
+    [
+      "3 score and keys",
+      true
+    ],
+    [
+      "3 feedback link",
+      true
+    ],
+    [
+      "4 resource",
+      true
+    ],
+    [
+      "4 fragments",
+      true
+    ],
+    [
+      "4 assistance 1",
+      true
+    ],
+    [
+      "4 assistance 2",
+      true
+    ],
+    [
+      "4 score and keys",
+      true
+    ],
+    [
+      "4 feedback link",
+      true
+    ],
+    [
+      "5 resource",
+      true
+    ],
+    [
+      "5 fragments",
+      true
+    ],
+    [
+      "5 score and keys",
+      true
+    ],
+    [
+      "5 feedback link",
+      true
+    ],
+    [
+      "6 resource",
+      true
+    ],
+    [
+      "6 fragments",
+      true
+    ],
+    [
+      "6 score and keys",
+      true
+    ],
+    [
+      "6 feedback link",
+      true
+    ],
+    [
+      "7 resource",
+      true
+    ],
+    [
+      "7 assistance 1",
+      true
+    ],
+    [
+      "7 score and keys",
+      true
+    ],
+    [
+      "7 feedback link",
+      true
+    ],
+    [
+      "8 resource",
+      true
+    ],
+    [
+      "8 score and keys",
+      true
+    ],
+    [
+      "8 feedback link",
+      true
+    ],
+    [
+      "9 resource",
+      true
+    ],
+    [
+      "9 score and keys",
+      true
+    ],
+    [
+      "9 feedback link",
+      true
+    ],
+    [
+      "summary",
+      true
+    ],
+    [
+      "concepts",
+      true
+    ],
+    [
+      "review links",
+      true
+    ]
+  ],
+  "events": [
+    {
+      "index": 1,
+      "concept": "RAG definition and knowledge base connection",
+      "resource": {
+        "title": "RAG",
+        "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/15-rag-and-vector-databases/README.md",
+        "source_type": "microsoft"
+      },
+      "assistance": [
+        [
+          "hint",
+          7
+        ],
+        [
+          "hint",
+          4
+        ],
+        [
+          "resource",
+          1
+        ],
+        [
+          "explanation",
+          0
+        ]
+      ],
+      "points": 0,
+      "score": 0,
+      "keys": 0
+    },
+    {
+      "index": 2,
+      "concept": "When to use RAG vs Fine-tuning",
+      "resource": {
+        "title": "LLMs",
+        "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/02-exploring-and-comparing-different-llms/README.md",
+        "source_type": "microsoft"
+      },
+      "assistance": [
+        [
+          "hint",
+          7
+        ]
+      ],
+      "points": 7,
+      "score": 7,
+      "keys": 0
+    },
+    {
+      "index": 3,
+      "concept": "RAG retrieval process",
+      "resource": {
+        "title": "RAG",
+        "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/15-rag-and-vector-databases/README.md",
+        "source_type": "microsoft"
+      },
+      "assistance": [],
+      "points": 10,
+      "score": 17,
+      "keys": 1
+    },
+    {
+      "index": 4,
+      "concept": "RAG definition and process",
+      "resource": {
+        "title": "RAG",
+        "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/15-rag-and-vector-databases/README.md",
+        "source_type": "microsoft"
+      },
+      "assistance": [
+        [
+          "hint",
+          7
+        ],
+        [
+          "hint",
+          4
+        ]
+      ],
+      "points": 4,
+      "score": 21,
+      "keys": 1
+    },
+    {
+      "index": 5,
+      "concept": "When to use RAG vs Fine-tuning",
+      "resource": {
+        "title": "LLMs",
+        "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/02-exploring-and-comparing-different-llms/README.md",
+        "source_type": "microsoft"
+      },
+      "assistance": [],
+      "points": 10,
+      "score": 31,
+      "keys": 1
+    },
+    {
+      "index": 6,
+      "concept": "Adapting stable behavior with RAG vs Fine-tuning",
+      "resource": {
+        "title": "LLMs",
+        "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/02-exploring-and-comparing-different-llms/README.md",
+        "source_type": "microsoft"
+      },
+      "assistance": [],
+      "points": 10,
+      "score": 41,
+      "keys": 2
+    },
+    {
+      "index": 7,
+      "concept": "RAG definition and process",
+      "resource": {
+        "title": "RAG",
+        "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/15-rag-and-vector-databases/README.md",
+        "source_type": "microsoft"
+      },
+      "assistance": [
+        [
+          "hint",
+          7
+        ]
+      ],
+      "points": 7,
+      "score": 48,
+      "keys": 2
+    },
+    {
+      "index": 8,
+      "concept": "When to use RAG vs Fine-tuning",
+      "resource": {
+        "title": "LLMs",
+        "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/02-exploring-and-comparing-different-llms/README.md",
+        "source_type": "microsoft"
+      },
+      "assistance": [],
+      "points": 10,
+      "score": 58,
+      "keys": 2
+    },
+    {
+      "index": 9,
+      "concept": "RAG definition and knowledge base connection",
+      "resource": {
+        "title": "RAG",
+        "url": "https://github.com/microsoft/generative-ai-for-beginners/blob/main/15-rag-and-vector-databases/README.md",
+        "source_type": "microsoft"
+      },
+      "assistance": [],
+      "points": 10,
+      "score": 68,
+      "keys": 3
+    }
+  ],
+  "elapsed": 85.061,
+  "initial_elapsed": 45.697,
+  "harness_elapsed": 4.774,
+  "history": [
+    {
+      "room": 1,
+      "puzzle": 0,
+      "concept": "RAG definition and knowledge base connection",
+      "question": "إيه هي الوظيفة الأساسية للـ RAG لما بنستخدم Chatbot عشان يعمل quizzes من نوتس خاصة؟",
+      "wrong_answers": [
+        "إنه يزود سرعة الإنترنت بتاع السيرفر",
+        "إنه يزود سرعة الإنترنت بتاع السيرفر",
+        "إنه يزود سرعة الإنترنت بتاع السيرفر",
+        "إنه يزود سرعة الإنترنت بتاع السيرفر"
+      ],
+      "correct_answer": "إنه يوصل الـ Chatbot بالـ Knowledge base عشان يقدر يقرأ النوتس الخاصة",
+      "attempts": 5,
+      "points": 0,
+      "source_chunk_id": 341
+    },
+    {
+      "room": 1,
+      "puzzle": 1,
+      "concept": "When to use RAG vs Fine-tuning",
+      "question": "لو عندنا بيزنس عنده بيانات ومعلومات بتتغير بشكل مستمر، إيه الحل الأنسب عشان نخلي الـ Model بتاعنا دايماً محدث بالحقائق الجديدة؟",
+      "wrong_answers": [
+        "نكتب الكود من الصفر (Build from scratch)"
+      ],
+      "correct_answer": "نستخدم RAG عشان نتعامل مع الحقائق الجديدة والمعلومات الخاصة",
+      "attempts": 2,
+      "points": 7,
+      "source_chunk_id": 446
+    },
+    {
+      "room": 1,
+      "puzzle": 2,
+      "concept": "RAG retrieval process",
+      "question": "إزاي الـ RAG بيتعامل مع الـ User Query عشان يجهز الـ Context المطلوب؟",
+      "wrong_answers": [],
+      "correct_answer": "الـ embedding model بيجيب معلومات ذات صلة من الـ Knowledge base عشان يوفر context أكتر",
+      "attempts": 1,
+      "points": 10,
+      "source_chunk_id": 342
+    },
+    {
+      "room": 2,
+      "puzzle": 0,
+      "concept": "RAG definition and process",
+      "question": "إيه هو التسلسل الصحيح لعملية الـ RAG الأساسية لما يوصل query من المستخدم؟",
+      "wrong_answers": [
+        [
+          "قيام الـ LLM بتوليد الإجابة النهائية بناءً على السياق.",
+          "إرسال الـ relevant chunks كـ context للـ LLM لتوليد الرد.",
+          "مطابقة الـ vector مع الـ document index لإيجاد الـ chunks المناسبة.",
+          "تحويل الـ query اللي كتبه المستخدم إلى vector."
+        ],
+        [
+          "قيام الـ LLM بتوليد الإجابة النهائية بناءً على السياق.",
+          "إرسال الـ relevant chunks كـ context للـ LLM لتوليد الرد.",
+          "مطابقة الـ vector مع الـ document index لإيجاد الـ chunks المناسبة.",
+          "تحويل الـ query اللي كتبه المستخدم إلى vector."
+        ]
+      ],
+      "correct_answer": [
+        "تحويل الـ query اللي كتبه المستخدم إلى vector.",
+        "مطابقة الـ vector مع الـ document index لإيجاد الـ chunks المناسبة.",
+        "إرسال الـ relevant chunks كـ context للـ LLM لتوليد الرد.",
+        "قيام الـ LLM بتوليد الإجابة النهائية بناءً على السياق."
+      ],
+      "attempts": 3,
+      "points": 4,
+      "source_chunk_id": 343
+    },
+    {
+      "room": 2,
+      "puzzle": 1,
+      "concept": "When to use RAG vs Fine-tuning",
+      "question": "لو الشركة عندها بيانات خاصة بتتغير باستمرار، إيه الترتيب المنطقي لاختيار الـ strategy الصح؟",
+      "wrong_answers": [],
+      "correct_answer": [
+        "البدء بالـ prompt engineering مع الـ context لتحسينات سريعة.",
+        "استخدام الـ RAG لو الـ model محتاج حقائق حالية أو بيانات business خاصة.",
+        "جمع بيانات كافية وعالية الجودة عشان نضمن نجاح عملية الـ fine-tuning.",
+        "اللجوء للـ fine-tuning لما نحتاج الـ model يلتزم بـ format أو نمط سلوك معين."
+      ],
+      "attempts": 1,
+      "points": 10,
+      "source_chunk_id": 447
+    },
+    {
+      "room": 2,
+      "puzzle": 2,
+      "concept": "Adapting stable behavior with RAG vs Fine-tuning",
+      "question": "إيه الخطوات اللي بنتبعها عشان نستخدم الـ RAG عشان نعدّل سلوك الـ model (Adapting stable behavior)؟",
+      "wrong_answers": [],
+      "correct_answer": [
+        "تقييم هل المشكلة هي نقص في الـ high-quality examples للـ task pattern.",
+        "اختيار الـ fine-tuning لو الـ business محتاج الـ model يلتزم بـ tone أو style معين.",
+        "تحديد إذا كانت المشكلة هي الـ fresh facts أو private knowledge.",
+        "استخدام الـ RAG بدلاً من الاعتماد على الـ fine-tuning لو الهدف بيانات متغيرة."
+      ],
+      "attempts": 1,
+      "points": 10,
+      "source_chunk_id": 446
+    },
+    {
+      "room": 3,
+      "puzzle": 0,
+      "concept": "RAG definition and process",
+      "question": "مدير النظام يحاول اختيار الطريقة الأنسب لتحديث Chatbot الشركة بمعلومات محدثة يومياً عن أسعار العملات وسجلات العملاء السرية، مع تجنب إعادة تدريب النموذج بالكامل. أي من الخيارات التالية يمثل الطريقة الصحيحة للقيام بذلك وفقاً لمبادئ RAG؟",
+      "wrong_answers": [
+        "تجاهل قاعدة البيانات والاعتماد فقط على قدرات النموذج في التنبؤ بناءً على تدريبه المسبق."
+      ],
+      "correct_answer": "تحويل استفسار المستخدم إلى Vector، ومطابقته مع Index المستندات لجلب النصوص ذات الصلة وإرسالها للنموذج كـ Context.",
+      "attempts": 2,
+      "points": 7,
+      "source_chunk_id": 343
+    },
+    {
+      "room": 3,
+      "puzzle": 1,
+      "concept": "When to use RAG vs Fine-tuning",
+      "question": "فريق التطوير في شركتك في حيرة بين استخدام RAG أو Fine-tuning. الفريق يحتاج لنموذج صغير جداً وسريع جداً لتنفيذ مهمة محددة (Narrow task) ولا يملك مساحة لتمرير نصوص طويلة (Prompts) في كل مرة. بناءً على هذه المتطلبات التقنية، أي خيار هو الأنسب؟",
+      "wrong_answers": [],
+      "correct_answer": "يجب استخدام Fine-tuning لأنه يسمح لنا باستخدام نموذج أصغر لمهمة ضيقة (Narrow task) عندما لا يناسب طول الأمثلة حدود الـ Prompt.",
+      "attempts": 1,
+      "points": 10,
+      "source_chunk_id": 445
+    },
+    {
+      "room": 3,
+      "puzzle": 2,
+      "concept": "RAG definition and knowledge base connection",
+      "question": "أثناء محاولة إصلاح الـ Chatbot، لاحظت أن النظام يفتقر إلى فهم المعلومات الخاصة بملاحظات الموظفين الشخصية وكتيبات منتجات الشركة. لكي يعمل الـ Chatbot ويقوم بإنشاء اختبارات (Quizzes) من هذه الملاحظات، ما هو المكون الأساسي الذي يجب أن يتصل به الـ RAG؟",
+      "wrong_answers": [],
+      "correct_answer": "الاتصال بـ Knowledge base التي تحتوي على ملاحظاتك الخاصة.",
+      "attempts": 1,
+      "points": 10,
+      "source_chunk_id": 341
+    }
+  ],
+  "report": {
+    "score": 68,
+    "keys": 3,
+    "hints": 6,
+    "solved": 9,
+    "completed": true,
+    "memory": {
+      "strong_concepts": [
+        "RAG retrieval process",
+        "Adapting stable behavior with RAG vs Fine-tuning"
+      ],
+      "practice_concepts": [
+        "When to use RAG vs Fine-tuning",
+        "RAG definition and process"
+      ],
+      "weak_concepts": [
+        "RAG definition and knowledge base connection"
+      ],
+      "concept_stats": {
+        "RAG definition and knowledge base connection": {
+          "puzzles": 2,
+          "attempts": 6
+        },
+        "When to use RAG vs Fine-tuning": {
+          "puzzles": 3,
+          "attempts": 4
+        },
+        "RAG retrieval process": {
+          "puzzles": 1,
+          "attempts": 1
+        },
+        "RAG definition and process": {
+          "puzzles": 2,
+          "attempts": 5
+        },
+        "Adapting stable behavior with RAG vs Fine-tuning": {
+          "puzzles": 1,
+          "attempts": 1
+        }
+      }
+    },
+    "links": [
+      "https://github.com/microsoft/generative-ai-for-beginners/blob/main/15-rag-and-vector-databases/README.md",
+      "https://github.com/microsoft/generative-ai-for-beginners/blob/main/02-exploring-and-comparing-different-llms/README.md"
+    ],
+    "display": "Mistakes 8   ·   Hints unlocked 6   ·   Solved 9 / 9 **Strong · متمكّن منها**  \nRAG retrieval process • Adapting stable behavior with RAG vs Fine-tuning **Practice · محتاجة تدريب**  \nWhen to use RAG vs Fine-tuning • RAG definition and process **Weak · ركّز عليها**  \nRAG definition and knowledge base connection"
+  },
+  "configured_model": "gemini-3.1-flash-lite",
+  "stage_log": [
+    "stage=worker_init seconds=0.551",
+    "stage=embedding_load seconds=19.753",
+    "stage=faiss_load seconds=0.064",
+    "stage=cold_start seconds=22.616",
+    "stage=client_init seconds=0.569",
+    "stage=generator_import seconds=3.201",
+    "stage=retrieval k=8 seconds=0.050",
+    "stage=context_and_parser_setup seconds=0.002",
+    "stage=prompt seconds=0.014",
+    "stage=gemini attempt=1 seconds=3.891",
+    "stage=parser seconds=0.002",
+    "stage=source_validation seconds=0.000",
+    "stage=prompt seconds=0.001",
+    "stage=gemini attempt=2 seconds=3.557",
+    "stage=parser seconds=0.002",
+    "stage=source_validation seconds=0.000",
+    "room=1 stage=total status=failed seconds=32.951",
+    "stage=retrieval k=8 seconds=0.049",
+    "stage=context_and_parser_setup seconds=0.002",
+    "stage=prompt seconds=0.001",
+    "stage=gemini attempt=1 seconds=5.818",
+    "stage=parser seconds=0.002",
+    "stage=source_validation seconds=0.000",
+    "stage=prompt seconds=0.001",
+    "stage=gemini attempt=2 seconds=3.527",
+    "stage=parser seconds=0.003",
+    "stage=source_validation seconds=0.000",
+    "room=1 stage=total status=failed seconds=9.405",
+    "stage=worker_init seconds=0.387",
+    "stage=embedding_load seconds=17.387",
+    "stage=faiss_load seconds=0.064",
+    "stage=cold_start seconds=19.710",
+    "stage=client_init seconds=0.551",
+    "stage=generator_import seconds=3.192",
+    "stage=retrieval k=8 seconds=0.037",
+    "stage=context_and_parser_setup seconds=0.002",
+    "stage=prompt seconds=0.014",
+    "stage=gemini attempt=1 seconds=10.513",
+    "stage=parser seconds=0.019",
+    "rejected: Evidence not found in chunk 342",
+    "stage=source_validation seconds=0.001",
+    "stage=prompt seconds=0.004",
+    "stage=gemini attempt=2 seconds=4.612",
+    "stage=parser seconds=0.005",
+    "stage=source_validation seconds=0.000",
+    "room=1 stage=total status=ok seconds=37.887",
+    "stage=retrieval k=5 seconds=0.051",
+    "stage=retrieval k=3 seconds=0.060",
+    "stage=context_and_parser_setup seconds=0.002",
+    "stage=prompt seconds=0.001",
+    "stage=gemini attempt=1 seconds=8.591",
+    "stage=parser seconds=0.007",
+    "stage=source_validation seconds=0.000",
+    "room=2 stage=total status=ok seconds=8.716",
+    "stage=retrieval k=5 seconds=0.049",
+    "stage=retrieval k=3 seconds=0.153",
+    "stage=context_and_parser_setup seconds=0.002",
+    "stage=prompt seconds=0.001",
+    "stage=gemini attempt=1 seconds=8.018",
+    "stage=parser seconds=0.001",
+    "rejected: Evidence not found in chunk 343",
+    "stage=source_validation seconds=0.000",
+    "stage=prompt seconds=0.001",
+    "stage=gemini attempt=2 seconds=4.151",
+    "stage=parser seconds=0.011",
+    "room=3 stage=total status=network seconds=12.390",
+    "stage=retrieval k=5 seconds=0.045",
+    "stage=retrieval k=3 seconds=0.067",
+    "stage=context_and_parser_setup seconds=0.002",
+    "stage=prompt seconds=0.001",
+    "stage=gemini attempt=1 seconds=4.831",
+    "stage=parser seconds=0.006",
+    "rejected: Evidence not found in chunk 445",
+    "stage=source_validation seconds=0.000",
+    "stage=prompt seconds=0.002",
+    "stage=gemini attempt=2 seconds=5.663",
+    "stage=parser seconds=0.007",
+    "stage=source_validation seconds=0.000",
+    "room=3 stage=total status=ok seconds=10.629"
+  ],
+  "harness_note": "Excluded diagnostic launcher with missing frontend import. No API calls in that launcher.",
+  "elapsed_note": "elapsed is the completed run. initial_elapsed is the unsuccessful pre-game run. Room 1 requests include both runs."
+}

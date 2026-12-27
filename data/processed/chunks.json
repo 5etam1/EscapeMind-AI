@@ -1,0 +1,71 @@
+[
+  {
+    "metadata": {
+      "source": "5TjGg3dFJTs",
+      "lecture": 1,
+      "source_type": "youtube",
+      "video_url": "https://www.youtube.com/watch?v=5TjGg3dFJTs",
+      "chunk_id": 1
+    }
+  },
+  {
+    "metadata": {
+      "source": "https://raw.githubusercontent.com/microsoft/generative-ai-for-beginners/main/15-rag-and-vector-databases/README.md",
+      "source_type": "microsoft",
+      "lesson": 15,
+      "topic": "RAG",
+      "language": "en",
+      "chunk_id": 341
+    }
+  },
+  {
+    "metadata": {
+      "source": "https://raw.githubusercontent.com/microsoft/generative-ai-for-beginners/main/15-rag-and-vector-databases/README.md",
+      "source_type": "microsoft",
+      "lesson": 15,
+      "topic": "RAG",
+      "language": "en",
+      "chunk_id": 342
+    }
+  },
+  {
+    "metadata": {
+      "source": "https://raw.githubusercontent.com/microsoft/generative-ai-for-beginners/main/15-rag-and-vector-databases/README.md",
+      "source_type": "microsoft",
+      "lesson": 15,
+      "topic": "RAG",
+      "language": "en",
+      "chunk_id": 343
+    }
+  },
+  {
+    "metadata": {
+      "source": "https://raw.githubusercontent.com/microsoft/generative-ai-for-beginners/main/15-rag-and-vector-databases/README.md",
+      "source_type": "microsoft",
+      "lesson": 15,
+      "topic": "RAG",
+      "language": "en",
+      "chunk_id": 357
+    }
+  },
+  {
+    "metadata": {
+      "source": "https://raw.githubusercontent.com/microsoft/generative-ai-for-beginners/main/15-rag-and-vector-databases/README.md",
+      "source_type": "microsoft",
+      "lesson": 15,
+      "topic": "RAG",
+      "language": "en",
+      "chunk_id": 358
+    }
+  },
+  {
+    "metadata": {
+      "source": "https://raw.githubusercontent.com/microsoft/generative-ai-for-beginners/main/02-exploring-and-comparing-different-llms/README.md",
+      "source_type": "microsoft",
+      "lesson": 2,
+      "topic": "LLMs",
+      "language": "en",
+      "chunk_id": 447
+    }
+  }
+]
