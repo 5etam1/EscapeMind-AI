@@ -272,6 +272,93 @@ def missed_details(items, history, tr):
     return "\n".join(lines)
 
 
+def review_reply(report, turns, q, tr, reply):
+    """Resolve report questions from this run before searching other material."""
+    from lectures import LECTURES, lecture_link
+
+    memory = report.get("memory") or {}
+    weak = memory.get("weak_concepts") or []
+    review = weak + (memory.get("practice_concepts") or [])
+    stats = memory.get("concept_stats") or {}
+    def average(name):
+        record = stats.get(name) or {}
+        return record["attempts"] / record["puzzles"] if record.get("puzzles") else 0
+
+    if weak and re.search(r"weakest|most difficult|اضعف|اكتر.*ضعيف", q):
+        averages = {name: average(name) for name in weak}
+        if all(averages.values()):
+            peak = max(averages.values())
+            names = ", ".join(name for name in weak if averages[name] == peak)
+            return reply(f"{names} ({peak:g} " + tr("attempts per puzzle)", "محاولات لكل لغز)"), "weak")
+
+    lecture = re.fullmatch(r"(?:show |link to |رابط |لينك )?(?:lecture|محاضره)\s*(\d+)", q)
+    if lecture:
+        for video, (number, _) in LECTURES.items():
+            if number == int(lecture[1]):
+                link = lecture_link(video)
+                return reply(link["title"] + "\n" + link["url"], source="Tips Hindawi")
+        return reply(tr("That lecture is outside this course.", "المحاضرة دي مش ضمن الكورس."))
+
+    if re.search(r"اراجع|اذاكر|what (?:should|do) i (?:review|study)|review next|which lecture|study plan", q):
+        if not review:
+            return reply(tr("No concepts flagged for review.", "مفيش مفاهيم محتاجة مراجعة في التقرير."))
+        target = max(weak or review, key=average)
+        lines = [tr("Start with: ", "ابدأ بمراجعة: ") + target]
+        links = (report.get("links") or {}).get(target) or []
+        for link in [report.get("lecture"), *links[:1]]:
+            if link and link.get("url") and link["url"] not in lines:
+                lines.extend([link["title"], link["url"]])
+        return reply("\n".join(lines), "weak" if weak else "practice")
+
+    if re.fullmatch(r"what is rag|define rag|يعني ايه rag|ما هو rag|اشرح rag", q):
+        return reply(tr(
+            "Retrieval-Augmented Generation (RAG) retrieves relevant passages and adds them to the prompt so the model can answer using those sources.",
+            "الـ RAG بيسترجع مقاطع مرتبطة بالسؤال ويضيفها للـ Prompt عشان الموديل يجاوب من المصادر دي."),
+            source="RAG glossary")
+
+    items = report.get("missed") or []
+    room = re.search(r"(?:room|غرفه)\s*(\d+)", q)
+    item = re.search(r"(?:item|missed question)\s*(\d+)", q)
+    if turns and turns[-1].get("focus") == "missed":
+        item = item or re.fullmatch(r"(?:سؤال |رقم |اشرحلي |اشرح )?(\d+)", q)
+    previous = turns[-1].get("focus", "") if turns else ""
+    follow = re.fullmatch(r"(?:(?:what was|what is) (?:the )?)?(?:correct answer|answer|اجابه صح|اجابه صحيحه|اجابه ايه|ايه اجابه صح|ايه اجابه|حل ايه|ليه|why|explain it|اشرحلي)", q)
+    if follow and re.fullmatch(r"item\d+", previous):
+        index = int(previous[4:]) - 1
+    elif item:
+        index = int(item[1]) - 1
+    elif re.search(r"غلطت|what did i get wrong|what did i miss|missed questions|which questions", q):
+        candidates = [i for i, it in enumerate(items)
+                      if not room or it.get("room") == int(room[1])]
+        if not candidates:
+            return reply(tr("No missed puzzles recorded for this selection.", "مفيش أسئلة غلط مسجلة في الاختيار ده."))
+        if len(candidates) > 1:
+            lines = [f"Item {i+1}: {items[i].get('concept', '')}" for i in candidates]
+            return reply("\n".join(lines) + tr("\nChoose an item to explain, e.g. Item 1.",
+                                               "\nاختار رقم السؤال للشرح، مثلاً Item 1.").replace("Item 1", f"Item {candidates[0]+1}"), "missed")
+        index = candidates[0]
+    else:
+        return None
+    if not 0 <= index < len(items):
+        return reply(tr("No such missed item.", "رقم السؤال ده مش موجود في التقرير."))
+    puzzle = items[index]
+    answer = correct_answer(puzzle)
+    lines = [puzzle.get("question") or puzzle.get("concept")]
+    if follow and q not in ("why", "ليه", "explain it", "اشرحلي") and answer:
+        return reply(tr("Correct answer: ", "الإجابة الصح: ") + str(answer), f"item{index+1}")
+    wrong = puzzle.get("wrong_answers") or []
+    if not wrong:
+        wrong = next((h.get("wrong_answers") for h in current_attempts(report, turns, False)
+                      if h.get("room") == puzzle.get("room") and h.get("question") == puzzle.get("question")), [])
+    if wrong:
+        lines.append(tr("Your incorrect answers: ", "إجاباتك الغلط: ") + " · ".join(map(str, wrong)))
+    if answer:
+        lines.append(tr("Correct answer: ", "الإجابة الصح: ") + str(answer))
+    if puzzle.get("explanation"):
+        lines.append(puzzle["explanation"])
+    return reply("\n".join(filter(None, lines)), f"item{index+1}")
+
+
 def respond(report, turns, question):
     q = question.casefold().strip(" ؟?.!")
     ar = bool(re.search(r"[\u0600-\u06ff]", q))
@@ -313,6 +400,11 @@ def respond(report, turns, question):
             body = missing
         return dict(role="assistant", content=body, focus=focus, source=source,
                     engine=engine, error=error)
+
+    if not archived:
+        response = review_reply(report, turns, normalize(q), tr, reply)
+        if response:
+            return response
 
     if re.search(r"recommend|study plan|review next|should i|advice|schedule|خطة|خطه|جدول|تنصح|أراجع|اراجع|توصي", q):
         return reply(tr("I can explain the recorded results and concepts only.",

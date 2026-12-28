@@ -198,7 +198,7 @@ export default function cinema({data:d, parentElement, setTriggerValue}) {
           ${concepts.map(c=>`<div class="concept">${text(c)}
             ${(d.links[c]||[]).map(link).join('')}</div>`).join('')}`
       }).join('')}
-      ${d.lecture?'<h4>RAG with LangChain · مراجعة عامة</h4>'+link(d.lecture):''}
+      ${d.lecture?'<h4>RAG · مراجعة عامة</h4>'+link(d.lecture):''}
       <section class="tutor">
         <h4>Report tutor · اسأل عن نتيجتك</h4>
         ${d.missed.map((item,i)=>`<details><summary>Item ${i+1} · ${text(item.concept)}</summary>
