@@ -182,9 +182,9 @@ export default function cinema({data:d, parentElement, setTriggerValue}) {
 
   function report() {
     const groups = [
-      ['Strong','strong_concepts','حلّيت الألغاز دي من أول محاولة.','كمّل تدريب عشان تحل من أول مرة.'],
-      ['Practice','practice_concepts','جرّب مثال تاني من غير Hints.','مفيش حاجة محتاجة تدريب إضافي في الفئة دي.'],
-      ['Weak','weak_concepts','رجعت تحاول لحد ما حلّيتها! راجع المصدر وجرّب تاني.','مفيش نقاط ضعف ظهرت في الجولة دي.']
+      ['Strong','strong_concepts','حلّيت الألغاز دي من أول محاولة.','مفيش مفاهيم مسجلة في الفئة دي.'],
+      ['Practice','practice_concepts','متوسط المحاولات أكبر من واحدة وأقل من ٣.','مفيش مفاهيم مسجلة في الفئة دي.'],
+      ['Weak','weak_concepts','متوسط المحاولات ٣ أو أكتر.','مفيش نقاط ضعف ظهرت في الجولة دي.']
     ]
     return `<article class="recap">${title('MISSION COMPLETE · '+text(d.topic),'Learning report')}
       <strong>${d.score} / 90 · ${d.percentage}%</strong>
@@ -199,6 +199,22 @@ export default function cinema({data:d, parentElement, setTriggerValue}) {
             ${(d.links[c]||[]).map(link).join('')}</div>`).join('')}`
       }).join('')}
       ${d.lecture?'<h4>RAG with LangChain · مراجعة عامة</h4>'+link(d.lecture):''}
+      <section class="tutor">
+        <h4>Report tutor · اسأل عن نتيجتك</h4>
+        ${d.missed.map((item,i)=>`<details><summary>Item ${i+1} · ${text(item.concept)}</summary>
+          <p dir="auto">${text(item.question)}</p>
+          <p>✓ ${text(item.answer)}</p><p dir="auto">${text(item.explanation)}</p>
+          ${btn('ask','Explain item '+(i+1),'tool','Explain item '+(i+1))}</details>`).join('')}
+        <div role="log">${d.turns.map(t=>`<div class="turn ${t.role==='user'?'mine':''}">
+          <small>${t.role==='user'?'You':'Tutor'}</small>
+          ${t.engine?`<span class="source-badge" dir="auto">${esc([t.engine,t.source,t.error].filter(Boolean).join(' · '))}</span>`:''}
+          <div class="response" dir="auto">${esc(t.content)}</div></div>`).join('')}</div>
+        ${btn('ask','Explain my score','tool','What was my score?')}
+        ${btn('ask','غلطت في إيه؟','tool','غلطت في إيه؟')}
+        <form><input dir="auto" maxlength="600" aria-label="Ask the report tutor" placeholder="Ask a follow-up · اسأل هنا">
+          <button class="gold" type="submit">Send</button></form>
+        <small role="status">Questions may use Gemini · قد تُرسل أسئلتك إلى Gemini</small>
+      </section>
       ${finishActions()}</article>`
   }
 
@@ -325,11 +341,23 @@ export default function cinema({data:d, parentElement, setTriggerValue}) {
     ;[order[i],order[j]]=[order[j],order[i]]
     send('order',order)
   }
+  function ask(value) {
+    if (pending || !value.trim()) return
+    $('.tutor [role="status"]').textContent='Checking report…'
+    $('.tutor input').disabled=true
+    send('tutor',value.trim())
+  }
+  root.onsubmit=e=>{
+    e.preventDefault()
+    if(e.target.matches('.tutor form')) ask($('.tutor input').value)
+  }
   root.onclick=e=>{
     if (suppressClick && e.detail) return
     const b=e.target.closest('button')
     if(!b || pending) return
     const {op,value}=b.dataset
+    if(!op) return
+    if(op==='ask') return ask(value)
     if (e.detail===0 && ['inspect','piece','choice'].includes(op))
       ui.focus=`[data-op="${op}"][data-value="${value}"]`
     if(op==='sound') {
@@ -371,6 +399,11 @@ export default function cinema({data:d, parentElement, setTriggerValue}) {
     }
   }
   paint()
+  if(d.page==='victory' && d.turns.length) {
+    popup('report')
+    $('.tutor input').focus({preventScroll:true})
+    $('.tutor form').scrollIntoView({block:'nearest'})
+  }
   // Familiar key positions make successive operations reachable from the keyboard.
   if (ui.focus && d.page==='puzzle') {
     const next = $(ui.focus) || $('.option') || $('.target')

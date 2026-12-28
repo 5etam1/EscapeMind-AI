@@ -15,6 +15,7 @@ from game_logic import get_learning_resource, load_chunk_metadata
 from live_room import ERRORS, TIMEOUT, RoomRequest, preload
 from terminal import render, OBJECTS, prepare_sites
 from player_memory import get_player_memory
+from report_agent import respond
 from room_session import advance, answer, demo_available, get_board, load_room, new_game
 
 
@@ -144,7 +145,14 @@ def act():
                 session.briefing = slot
         return
 
-    if op == "menu":
+    if op == "tutor":
+        if (game["completed"] and not game["feedback"] and isinstance(value, str)
+                and 0 < len(value.strip()) <= 600):
+            report = play(game)
+            turns = game.setdefault("conversation_history", [])
+            reply = respond(report, turns, value.strip())
+            turns.extend([dict(role="user", content=value.strip()), reply])
+    elif op == "menu":
         menu(game)
     elif op == "restart":
         cancel_loading(game)
@@ -165,6 +173,8 @@ def act():
     elif game["room_data"] and "points" not in (game["feedback"] or {}):
         if op == "answer":
             answer(game, (len(game["history"]), game["attempts"]), value)
+            if "points" in (game["feedback"] or {}) and game["history"][-1]["wrong_answers"]:
+                game.setdefault("review_notes", {})[len(game["history"]) - 1] = game["feedback"].get("message")
         elif op == "inspect" and game["current_room"] == 2 and value in range(len(OBJECTS)):
             board = get_board(game)
             board["last"] = value
@@ -246,7 +256,12 @@ def play(game):
                     correct=game["history"][-1]["correct_answer"], explanation=result.get("message"),
                     resource=resource(result["source_chunk_id"]))
     if game["completed"]:
-        return dict(view, page="victory", scene="victory", **summary(game))
+        missed = [dict(room=h["room"], number=h["puzzle"] + 1, concept=h["concept"],
+                       question=h["question"], answer=h["correct_answer"],
+                       explanation=game.get("review_notes", {}).get(i))
+                  for i, h in enumerate(game["history"]) if h["wrong_answers"]]
+        return dict(view, page="victory", scene="victory", missed=missed,
+                    turns=game.get("conversation_history", []), **summary(game))
     ensure_room(game)
     if game["error"]:
         return dict(view, page="error", error=game["error"], live=game["mode"] == "Live")

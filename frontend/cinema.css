@@ -1,4 +1,13 @@
 /* EscapeMind / light from the room is the visual frame. */
+#escape .tutor {margin:20px 0;padding-top:12px;border-top:1px solid #dcb56d60;overflow-wrap:anywhere}
+#escape .tutor summary {cursor:pointer;padding:8px 0}
+#escape .tutor .turn {margin:10px 0;padding:12px;background:#102b32;border-radius:10px;white-space:pre-wrap;text-align:start;line-height:1.55;color:#fff}
+#escape .tutor .mine {background:#493923}
+#escape .tutor .response,#escape .tutor .source-badge,#escape .tutor p {unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;height:auto;overflow:visible;text-align:start}
+#escape .tutor .source-badge {display:inline-block;margin:0 6px 6px;padding:3px 8px;border-radius:9px;background:#203f45;color:#ffdfa2;font-size:12px;line-height:1.5}
+#escape .tutor .turn {min-width:0;white-space:normal}
+#escape .tutor form {display:flex;gap:6px;margin:12px 0}
+#escape .tutor input {min-width:0;flex:1;padding:10px;background:#08181e;color:white;border:1px solid #b89c69;border-radius:8px;font:inherit}
 #escape {
   --gold:#f4cb87;--mint:#83eed7;--muted:#bbcccf;--edge:#97c6ca52;--ink:#061119;
   --pad:clamp(20px,4vw,86px);
