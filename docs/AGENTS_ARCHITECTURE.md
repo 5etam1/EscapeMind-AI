@@ -124,7 +124,7 @@ The script requires four results and validates that returned ranks are within 1â
 | `pending` | A committed reservation prevents concurrent sends. Ambiguous delivery or interruption needs manual reconciliation. |
 | `sent` | SMTP accepted the message. Subsequent runs skip delivery while the ledger persists. |
 
-Only `--send` enables email. Port 465 uses implicit TLS, other ports use STARTTLS, with a 12-second connection timeout. SMTP acceptance does not establish inbox delivery. See [environment variables](../tools/mission_audit_agent/README.md).
+Only `--send` enables email. Port 465 uses implicit TLS, other ports use STARTTLS, with a 12-second connection timeout. SMTP acceptance does not establish inbox delivery. See [environment variables](../README.md#stack-and-configuration).
 
 ## Data tools and external boundaries
 
@@ -150,4 +150,4 @@ No runtime MCP server, n8n webhook, agent message broker or shared database betw
 - Confirm model availability and SDK retry semantics in the deployed environment. The code configures identifiers and timeouts. It cannot guarantee provider access or latency.
 - The worker lock serializes Live requests. Concurrent-session capacity and cancellation under load need measurement. Tutor routing is synchronous and outside the worker deadline.
 - Evidence containment proves excerpt presence only. Rebuilding can change IDs. The bundled metadata cannot reproduce full-text validation or guarantee that a source logically supports a puzzle.
-- The recorded evaluation and current UI have different data shapes. Verify any new export against the CLI history contract.
+- Confirm which lecture belongs in the RAG summary. The loader annotations and `app.summary` disagree. The recorded evaluation and current UI also have different data shapes. Verify any new export against the CLI history contract.

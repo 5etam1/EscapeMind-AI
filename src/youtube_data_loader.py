@@ -4,19 +4,21 @@
 # Use JSON for storage and LangChain for transcript documents.
 import json
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
 
 from langchain_community.document_loaders import YoutubeLoader
 from langchain_core.documents import Document
-
-from lectures import LECTURES, lecture_metadata
 
 
 # ==========================================
 # 2. YouTube Video URLs
 # ==========================================
-# Generative AI Internship by Tips Hindawi. Lecture numbers come from video IDs.
-video_urls = [lecture_metadata(video_id)["video_url"] for video_id in LECTURES]
+# The order of the URLs determines the lecture numbers.
+video_urls = [
+    "https://www.youtube.com/watch?v=5TjGg3dFJTs",  # Lecture 1 - Understanding Transformers
+    "https://www.youtube.com/watch?v=g1UvUzZhB4o",  # Lecture 2 - Using LLMs and Pretrained Models from Hugging Face
+    "https://www.youtube.com/watch?v=_ElE59Bg7Ss",  # Lecture 3 - Retrieval-Augmented Generation (RAG)
+    "https://www.youtube.com/watch?v=1xAJrym1bkQ",  # Lecture 4 - LangChain
+]
 
 
 # ==========================================
@@ -27,20 +29,14 @@ def load_lectures(urls, save_path=None, download_missing=False):
     """بتاخد روابط المحاضرات وبترجع قائمة واحدة بكل الـ Documents اللي اتحمّلت."""
     all_documents = []
 
-    for url in urls:
-        parsed = urlparse(url)
-        video_id = parse_qs(parsed.query).get("v", [parsed.path.split("/")[-1]])[0]
-        metadata = lecture_metadata(video_id)
-        lecture_number = metadata["lecture"]
+    # رقم المحاضرة حسب ترتيب الرابط، حتى لو محاضرة قبلها فشل تحميلها.
+    for lecture_number, url in enumerate(urls, start=1):
         # Without a local folder, load_lectures(urls) reads directly from YouTube.
         if save_path is not None:
             file_path = save_path / f"lecture_{lecture_number}.json"
             if file_path.exists():
                 with open(file_path, encoding="utf-8") as file:
                     data = json.load(file)
-                if data["metadata"]["source"] != video_id:
-                    raise ValueError(f"Unexpected video ID in {file_path}")
-                data["metadata"].update(metadata)
                 all_documents.append(
                     Document(page_content=data["page_content"], metadata=data["metadata"])
                 )
@@ -69,9 +65,9 @@ def load_lectures(urls, save_path=None, download_missing=False):
         # Add metadata to each new transcript.
         # بنضيف بيانات لكل Document وبنحتفظ بالـ source الأصلي من YouTube.
         for doc in lecture_docs:
-            if doc.metadata.get("source", video_id) != video_id:
-                raise ValueError(f"Unexpected video ID for {url}")
-            doc.metadata.update(metadata)
+            doc.metadata["lecture"] = lecture_number
+            doc.metadata["source_type"] = "youtube"
+            doc.metadata["video_url"] = url
 
         # extend بتضيف عناصر القائمة واحدة واحدة، عشان ما نعملش قائمة جوه قائمة.
         all_documents.extend(lecture_docs)

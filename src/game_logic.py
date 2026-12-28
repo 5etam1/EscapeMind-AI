@@ -2,7 +2,6 @@ import json
 from pathlib import Path
 from functools import lru_cache
 
-from lectures import lecture_link
 from player_memory import get_player_memory
 from schemas import OrderingPuzzle, Room1, Room2, Room3
 
@@ -104,7 +103,11 @@ def get_learning_resource(chunk_id):
     # YouTube Source
     if metadata["source_type"] == "youtube":
 
-        return {**lecture_link(metadata["source"]), "source_type": "youtube"}
+        return {
+            "title": f"Course Lecture {metadata['lecture']}",
+            "url": metadata["video_url"],
+            "source_type": "youtube"
+        }
 
     # Microsoft Source
     elif metadata["source_type"] == "microsoft":

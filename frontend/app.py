@@ -12,7 +12,6 @@ for folder in (ROOT / "src", ROOT / "frontend"):
         sys.path.insert(0, str(folder))
 
 from game_logic import get_learning_resource, load_chunk_metadata
-from lectures import RAG_VIDEO_ID, lecture_link
 from live_room import ERRORS, TIMEOUT, RoomRequest, preload
 from terminal import render, OBJECTS, prepare_sites
 from player_memory import get_player_memory
@@ -69,7 +68,7 @@ def source(chunk_id):
         return None
     meta = load_chunk_metadata()[chunk_id]
     if meta["source_type"] == "youtube":
-        label = resource["title"]
+        label = f"YouTube · Lecture {meta['lecture']}"
     else:
         number = meta["lesson"]
         title = lesson_title(number, resource["title"])
@@ -232,11 +231,12 @@ def summary(game):
                     sources[link["url"]] = link
         links[concept] = list(sources.values())
 
-    # General RAG review is separate from the original puzzle citations.
+    # Lecture 1 covers RAG with LangChain. Keep it separate from puzzle sources.
     lecture = None
     if review and game["topic"] == "RAG":
-        lecture = lecture_link(RAG_VIDEO_ID)
-        if any(item["url"] == lecture["url"] for sources in links.values() for item in sources):
+        lecture = next((resource(cid) for cid, meta in load_chunk_metadata().items()
+                        if meta["source_type"] == "youtube" and meta["lecture"] == 1), None)
+        if lecture and any(lecture in sources for sources in links.values()):
             lecture = None
     return dict(memory=memory, links=links, lecture=lecture, rooms=rooms,
                 percentage=round(game["score"] * 100 / 90, 1), hints=game["hints_used"],
