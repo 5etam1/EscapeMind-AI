@@ -4,11 +4,11 @@
 
 <div dir="rtl">
 
-إنت جوّه AI Lab حصل فيه عطل، وباب الخروج محتاج ٣ مفاتيح. قدّامك ٣ أوض مقفولة و٩ ألغاز من محتوى الكورس. فتّش عن الأجزاء المستخبّية، رتّب خطوات الـ RAG، واختار الحل اللي يرجّع المعمل يشتغل. في الـ Live Mode، لو فكرة وقفت معاك، ممكن تقابلها في الأوضة اللي بعدها في سؤال مختلف. وفي الآخر هتعرف تراجع إيه ومنين.
+إنت جوّه AI Lab حصل فيه عطل، وطريقك للخروج محتاج ٣ مفاتيح. اختار واحد من ٨ Topics في مجال الـ Generative AI، وابدأ مغامرتك في ٣ أوض مقفولة و٩ ألغاز مبنية على محتوى الكورس. فتّش عن الأجزاء المستخبّية، رتّب الخطوات، وحل المشكلات عشان ترجع المعمل يشتغل. في الـ Live Mode، اللعبة بتتكيّف مع مستواك وبتساعدك تراجع المفاهيم اللي محتاجة تقوية. وفي النهاية، هتعرف نقاط قوتك وضعفك وإيه المصادر اللي ترجع تذاكر منها، وكمان هيكون معاك AI Tutor يساعدك تفهم أي مفهوم لسه مش واضح.
 
 </div>
 
-The AI lab has gone dark. **Three locked rooms, nine puzzles and three keys** stand between you and the exit. Search the lab, rebuild a RAG pipeline and choose a repair. In Live Mode, a concept you struggled with can return as a different challenge. Your final report takes you back to the lessons behind your mistakes.
+Something’s gone wrong in the AI lab. **Three locked rooms, nine puzzles and three keys** stand between you and the exit. Choose one of eight Generative AI topics to start your adventure. Search for hidden fragments, put steps in order and solve problems based on the course material to get the lab running again. In Live Mode, the game adapts to your performance and helps you review concepts you find challenging. At the end, your report highlights your strengths, shows where you need more practice and points you to resources to review. You can also ask the AI Tutor about anything that’s still unclear.
 
 [Play locally](#play-locally) · [Explore the rooms](#inside-the-lab) · [RAG architecture](#rag-architecture) · [Evaluation](#evaluation) · [Repository map](#repository-map)
 
