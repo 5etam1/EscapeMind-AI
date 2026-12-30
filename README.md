@@ -274,3 +274,4 @@ Progress lasts for the Streamlit session. Demo covers RAG only, and Live latency
 ### 👩‍💻 Project Authors
 
 - Khetam Mohamed — Co-developer
+- Malak Eissa — Co-developer
