@@ -270,3 +270,7 @@ EscapeMind-AI/
 ## Limits and next steps
 
 Progress lasts for the Streamlit session. Demo covers RAG only, and Live latency varies. Next steps are a larger bilingual retrieval benchmark, instructor review of puzzle ambiguity, browser tests for touch and drag interactions, and stable source IDs for new PDF and notebook material.
+
+### 👩‍💻 Project Authors
+
+- Khetam Mohamed — Co-developer
